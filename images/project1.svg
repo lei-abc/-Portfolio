@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <!-- 背景 -->
+  <rect width="600" height="400" fill="#f0f4f8"/>
+  
+  <!-- 项目1：响应式网站设计 -->
+  
+  <!-- 顶部导航栏 -->
+  <rect x="50" y="50" width="500" height="60" fill="#3498db" rx="8"/>
+  
+  <!-- 导航项 -->
+  <rect x="80" y="70" width="80" height="20" fill="#fff" opacity="0.3" rx="4"/>
+  <rect x="170" y="70" width="80" height="20" fill="#fff" opacity="0.3" rx="4"/>
+  <rect x="260" y="70" width="80" height="20" fill="#fff" opacity="0.3" rx="4"/>
+  <rect x="350" y="70" width="80" height="20" fill="#fff" opacity="0.3" rx="4"/>
+  
+  <!-- 主内容区 -->
+  <rect x="50" y="130" width="500" height="220" fill="#fff" rx="8" stroke="#ddd" stroke-width="2"/>
+  
+  <!-- 内容卡片 -->
+  <rect x="80" y="160" width="140" height="160" fill="#e8f4fd" rx="8"/>
+  <rect x="240" y="160" width="140" height="160" fill="#f8e8fd" rx="8"/>
+  <rect x="400" y="160" width="140" height="160" fill="#e8fdf4" rx="8"/>
+  
+  <!-- 卡片标题 -->
+  <rect x="100" y="180" width="100" height="15" fill="#3498db" rx="4"/>
+  <rect x="260" y="180" width="100" height="15" fill="#9b59b6" rx="4"/>
+  <rect x="420" y="180" width="100" height="15" fill="#2ecc71" rx="4"/>
+  
+  <!-- 卡片内容 -->
+  <rect x="100" y="210" width="100" height="80" fill="#d6eaf8" rx="4"/>
+  <rect x="260" y="210" width="100" height="80" fill="#f0dbed" rx="4"/>
+  <rect x="420" y="210" width="100" height="80" fill="#d6f8ea" rx="4"/>
+  
+  <!-- 响应式图标 -->
+  <circle cx="520" cy="50" r="20" fill="#f39c12"/>
+  <rect x="510" y="40" width="20" height="20" fill="#fff"/>
+  <rect x="515" y="35" width="10" height="30" fill="#fff"/>
+</svg>

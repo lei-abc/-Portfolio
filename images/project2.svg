@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <!-- 背景 -->
+  <rect width="600" height="400" fill="#f0f4f8"/>
+  
+  <!-- 项目2：移动应用设计 -->
+  
+  <!-- 手机轮廓 -->
+  <rect x="100" y="60" width="180" height="320" fill="#34495e" rx="30" stroke="#2c3e50" stroke-width="10"/>
+  
+  <!-- 屏幕 -->
+  <rect x="115" y="85" width="150" height="270" fill="#fff" rx="5"/>
+  
+  <!-- 应用界面元素 -->
+  <rect x="125" y="95" width="130" height="40" fill="#e74c3c" rx="4"/>
+  <rect x="135" y="110" width="110" height="10" fill="#fff" opacity="0.3" rx="2"/>
+  <rect x="135" y="125" width="80" height="10" fill="#fff" opacity="0.3" rx="2"/>
+  
+  <!-- 内容列表 -->
+  <rect x="125" y="150" width="130" height="30" fill="#ecf0f1" rx="4"/>
+  <rect x="125" y="185" width="130" height="30" fill="#ecf0f1" rx="4"/>
+  <rect x="125" y="220" width="130" height="30" fill="#ecf0f1" rx="4"/>
+  <rect x="125" y="255" width="130" height="30" fill="#ecf0f1" rx="4"/>
+  
+  <!-- 底部导航 -->
+  <rect x="125" y="300" width="130" height="35" fill="#34495e" rx="4"/>
+  <circle cx="150" cy="317" r="10" fill="#e74c3c"/>
+  <circle cx="195" cy="317" r="10" fill="#bdc3c7"/>
+  <circle cx="240" cy="317" r="10" fill="#bdc3c7"/>
+  
+  <!-- 设计元素 -->
+  <rect x="350" y="80" width="200" height="100" fill="#9b59b6" rx="8"/>
+  <rect x="350" y="200" width="120" height="100" fill="#3498db" rx="8"/>
+  <rect x="490" y="200" width="60" height="100" fill="#e74c3c" rx="8"/>
+  
+  <!-- 设计图标 -->
+  <circle cx="500" cy="100" r="40" fill="#fff" opacity="0.2"/>
+  <path d="M485,90 L515,90 L515,130 L485,130 Z" fill="#fff" opacity="0.3"/>
+  <circle cx="500" cy="110" r="8" fill="#fff" opacity="0.4"/>
+</svg>

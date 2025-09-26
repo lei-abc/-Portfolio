@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <!-- 背景 -->
+  <rect width="600" height="400" fill="#f0f4f8"/>
+  
+  <!-- 项目3：数据可视化 -->
+  
+  <!-- 图表容器 -->
+  <rect x="50" y="50" width="500" height="300" fill="#fff" rx="8" stroke="#ddd" stroke-width="2"/>
+  
+  <!-- 图表标题 -->
+  <rect x="80" y="70" width="150" height="25" fill="#34495e" rx="4"/>
+  
+  <!-- X轴和Y轴 -->
+  <line x1="100" y1="320" x2="520" y2="320" stroke="#95a5a6" stroke-width="2"/>
+  <line x1="100" y1="320" x2="100" y2="100" stroke="#95a5a6" stroke-width="2"/>
+  
+  <!-- 柱状图数据 -->
+  <rect x="150" y="220" width="40" height="100" fill="#3498db" rx="4"/>
+  <rect x="220" y="180" width="40" height="140" fill="#2ecc71" rx="4"/>
+  <rect x="290" y="240" width="40" height="80" fill="#e74c3c" rx="4"/>
+  <rect x="360" y="200" width="40" height="120" fill="#f39c12" rx="4"/>
+  <rect x="430" y="160" width="40" height="160" fill="#9b59b6" rx="4"/>
+  
+  <!-- 折线图数据 -->
+  <path d="M150,220 L220,180 L290,240 L360,200 L430,160" fill="none" stroke="#34495e" stroke-width="3"/>
+  <circle cx="150" cy="220" r="6" fill="#34495e"/>
+  <circle cx="220" cy="180" r="6" fill="#34495e"/>
+  <circle cx="290" cy="240" r="6" fill="#34495e"/>
+  <circle cx="360" cy="200" r="6" fill="#34495e"/>
+  <circle cx="430" cy="160" r="6" fill="#34495e"/>
+  
+  <!-- 图例 -->
+  <rect x="400" y="70" width="120" height="80" fill="#ecf0f1" rx="4"/>
+  <rect x="415" y="85" width="15" height="15" fill="#3498db" rx="2"/>
+  <rect x="415" y="110" width="15" height="15" fill="#2ecc71" rx="2"/>
+  <rect x="415" y="135" width="15" height="15" fill="#e74c3c" rx="2"/>
+</svg>
