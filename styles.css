@@ -5,6 +5,7 @@
   box-sizing: border-box;
 }
 
+/* 加载动画样式 */
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
@@ -13,6 +14,19 @@ body {
   background-attachment: fixed;
   background-size: 400% 400%;
   animation: gradientBG 15s ease infinite;
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+/* 确保页面内容正确显示 */
+.container > * {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* 粒子背景z-index调整，确保它不会覆盖内容 */
+canvas {
+  z-index: -1 !important;
 }
 
 @keyframes gradientBG {
@@ -251,6 +265,344 @@ section h2::after {
   color: #666;
 }
 
+/* 个人简介区域样式 */
+.personal-intro {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.personal-intro p {
+  margin-bottom: 15px;
+  line-height: 1.8;
+  color: #fff;
+}
+
+/* 技能展示区域样式 */
+.skills-section {
+  margin-top: 40px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.skills-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  color: #fff;
+  position: relative;
+  display: inline-block;
+}
+
+.skills-section h3::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.skill-category h4 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #fff;
+  text-align: center;
+}
+
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.skill-item {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 15px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.skill-name {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.skill-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+  transition: width 1.5s ease-in-out;
+}
+
+/* 专业经历时间线样式 */
+.timeline-section {
+  margin-top: 40px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.timeline-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  color: #fff;
+  position: relative;
+  display: inline-block;
+}
+
+.timeline-section h3::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.timeline {
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 15px;
+  width: 2px;
+  background: linear-gradient(to bottom, #667eea, #764ba2);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 50px;
+  margin-bottom: 30px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.timeline-content {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 20px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.timeline-date {
+  font-size: 0.9rem;
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.timeline-content h4 {
+  font-size: 1.2rem;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.timeline-position {
+  font-size: 1rem;
+  color: #b3c1ff;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.timeline-description {
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* 成就与证书展示样式 */
+.achievements-section {
+  margin-top: 40px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* 证书图片样式 */
+.certificate-image {
+  position: relative;
+  margin-top: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.certificate-image:hover {
+  transform: scale(1.03);
+}
+
+.certificate-img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.certificate-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.certificate-image:hover .certificate-overlay {
+  opacity: 1;
+}
+
+/* 模态框样式 */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.9);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modal-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.modal-image {
+  max-width: 100%;
+  max-height: 100vh;
+  object-fit: contain;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+/* 移除标题和关闭按钮，通过点击图片或背景关闭 */
+.close-modal,
+.modal-caption {
+  display: none;
+}
+
+.achievements-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  color: #fff;
+  position: relative;
+  display: inline-block;
+}
+
+.achievements-section h3::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.achievements-grid {
+  column-count: 2;
+  column-gap: 25px;
+}
+
+.achievement-card {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  break-inside: avoid;
+  margin-bottom: 25px;
+}
+
+.achievement-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.achievement-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.achievement-card:hover .achievement-icon {
+  transform: scale(1.2);
+}
+
+.achievement-card h4 {
+  font-size: 1.1rem;
+  color: #fff;
+  margin-bottom: 10px;
+  min-height: 50px;
+}
+
+.achievement-card p {
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  line-height: 1.5;
+}
+
 /* 联系方式区域样式 */
 #contact-form {
   max-width: 600px;
@@ -388,6 +740,70 @@ footer p {
     .job-description {
         font-size: 0.95rem;
     }
+    
+    /* 技能展示响应式样式 */
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .skill-category h4 {
+        font-size: 1.1rem;
+    }
+    
+    /* 时间线响应式样式 */
+    .timeline::before {
+        left: 12px;
+    }
+    
+    .timeline-dot {
+        left: 5px;
+        width: 14px;
+        height: 14px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .timeline-item {
+        padding-left: 40px;
+    }
+    
+    .timeline-content {
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .timeline-content:hover {
+        background: rgba(255, 255, 255, 0.25);
+    }
+    
+    .timeline-content h4 {
+        font-size: 1.1rem;
+    }
+    
+    /* 成就展示响应式样式 */
+    .achievements-grid {
+        column-count: 2;
+        column-gap: 25px;
+    }
+    
+    .achievement-card {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        break-inside: avoid;
+        margin-bottom: 25px;
+    }
+    
+    .achievement-card:hover {
+        background: rgba(255, 255, 255, 0.25);
+    }
+    
+    .achievement-icon {
+        font-size: 2.5rem;
+    }
+    
+    .achievement-card p {
+        font-size: 0.9rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -424,5 +840,72 @@ footer p {
 
     .job-description {
         font-size: 0.9rem;
+    }
+    
+    /* 小屏幕技能展示样式 */
+    .skills-section h3,
+    .timeline-section h3,
+    .achievements-section h3 {
+        font-size: 1.2rem;
+    }
+    
+    .skill-item {
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .skill-item:hover {
+        background: rgba(255, 255, 255, 0.25);
+    }
+    
+    /* 小屏幕时间线样式 */
+    .timeline-item {
+        padding-left: 35px;
+    }
+    
+    .timeline-dot {
+        border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .timeline-content {
+        background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .timeline-content:hover {
+        background: rgba(255, 255, 255, 0.25);
+    }
+    
+    .timeline-content h4 {
+        font-size: 1rem;
+    }
+    
+    .timeline-position,
+    .timeline-description {
+        font-size: 0.85rem;
+    }
+    
+    /* 小屏幕成就展示样式 */
+    .achievements-grid {
+        column-count: 1;
+    }
+    
+    .achievement-card {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        width: 100%;
+        break-inside: avoid;
+        margin-bottom: 25px;
+    }
+    
+    .achievement-card:hover {
+        background: rgba(255, 255, 255, 0.25);
+    }
+    
+    .achievement-card h4 {
+        font-size: 1rem;
+    }
+    
+    .achievement-card p {
+        font-size: 0.85rem;
     }
 }

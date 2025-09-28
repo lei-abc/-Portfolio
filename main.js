@@ -3,6 +3,63 @@ document.addEventListener('DOMContentLoaded', function() {
     // 添加页面加载动画
     document.body.classList.add('loaded');
     
+    // 技能进度条动画
+    const skillProgressBars = document.querySelectorAll('.skill-progress');
+    
+    // 观察元素是否进入视口
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.width = entry.target.style.width;
+                }, 300);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+    
+    // 为每个进度条添加观察
+    skillProgressBars.forEach(bar => {
+        observer.observe(bar);
+    });
+    
+    // 证书预览功能
+    const certificateModals = document.querySelectorAll('.certificate-preview');
+    const modal = document.getElementById('certificate-modal');
+    const modalImage = document.getElementById('modal-image');
+    
+    // 打开模态框
+    certificateModals.forEach(card => {
+        const certificateImage = card.querySelector('.certificate-image');
+        
+        certificateImage.addEventListener('click', function() {
+            const imgSrc = this.querySelector('.certificate-img').src;
+            modal.style.display = 'flex';
+            modalImage.src = imgSrc;
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+        });
+    });
+    
+    // 关闭模态框
+    function hideModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = ''; // 恢复背景滚动
+    }
+    
+    // 点击图片或背景关闭模态框
+    if (modal) {
+        modal.addEventListener('click', hideModal);
+    }
+    
+    // 按下ESC键关闭模态框
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && modal && modal.style.display === 'flex') {
+            hideModal();
+        }
+    });
+    
     // 表单提交处理
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
