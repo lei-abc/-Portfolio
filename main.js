@@ -1,7 +1,176 @@
 // DOM加载完成后执行
+// 翻译数据对象
+const translations = {
+    'zh': {
+        'portfolio': '我的作品集',
+        'about': '关于我',
+        'projects': '项目展示',
+        'contact': '联系方式',
+        'about_me': '关于我',
+        'intro_1': '你好！我是一名充满激情的前端开发工程师，专注于创造美观且实用的数字体验。我热爱将创意转化为现实，不断学习新的技术和设计理念。',
+        'education': '教育背景：毕业于广东科贸职业学院软件技术专业（2022/09 - 2025/07），现就读于广州软件学院专升本（2025/09 - 至今）',
+        'work_experience': '工作经历：现任广州市品毅信息科技有限公司前端开发工程师（2024/07 - 至今），参与过安宁市医共体药学服务平台、广州市老人病院膳食系统、云南省老年病医院服务平台开发',
+        'skills': '专业技能',
+        'frontend_dev': '前端开发',
+        'other_skills': '其他技能',
+        'timeline': '时间线',
+        'guangzhou_uni': '广州软件学院',
+        'undergraduate_study': '专升本学习',
+        'pin_yi': '广州市品毅信息科技有限公司',
+        'frontend_engineer': '前端开发工程师',
+        'work_description': '参与过安宁市医共体药学服务平台、广州市老人病院膳食系统、云南省老年病医院服务平台开发',
+        'gdkm': '广东科贸职业学院',
+        'software_tech': '软件技术专业',
+        'study_description': '学习前端开发、后端开发、数据库等专业知识',
+        'achievements': '成就与证书',
+        'national_scholarship': '国家奖学金',
+        'national_scholarship_desc': '获得国家奖学金，表彰优秀学生',
+        'lanqiao_cup': '蓝桥杯Web应用开发全国总决赛一等奖',
+        'lanqiao_cup_desc': '在蓝桥杯全国总决赛中获得Web应用开发一等奖',
+        'brics_cup': '金砖国家职业技能大赛国内决赛一等奖',
+        'brics_cup_desc': '在金砖国家职业技能大赛国内决赛中获得一等奖',
+        'guangdong_cup': '广东省职业技能大赛一等奖',
+        'guangdong_cup_desc': '在广东省职业技能大赛中获得一等奖',
+        'project_showcase': '项目展示',
+        'project1_name': '项目名称1',
+        'project1_desc': '这是一个关于项目1的简短描述，介绍项目的目标和实现方式。',
+        'project2_name': '项目名称2',
+        'project2_desc': '这是一个关于项目2的简短描述，介绍项目的目标和实现方式。',
+        'project3_name': '项目名称3',
+        'project3_desc': '这是一个关于项目3的简短描述，介绍项目的目标和实现方式。',
+        'contact_info': '联系方式',
+        'name': '姓名',
+        'email': '邮箱',
+        'message': '留言',
+        'send': '发送',
+        'gitee': 'Gitee：',
+        'wechat': '微信：',
+        'copyright': '&copy; 2023 我的个人作品集. 保留所有权利.',
+        'date_2025_09': '2025/09 - 至今',
+        'date_2024_07': '2024/07 - 至今',
+        'date_2022_09': '2022/09 - 2025/07'
+    },
+    'en': {
+        'portfolio': 'My Portfolio',
+        'about': 'About',
+        'projects': 'Projects',
+        'contact': 'Contact',
+        'about_me': 'About Me',
+        'intro_1': 'Hello! I am a passionate frontend developer focused on creating beautiful and functional digital experiences. I love turning ideas into reality and continuously learning new technologies and design concepts.',
+        'education': 'Education Background: Graduated from Guangdong Polytechnic of Science and Trade with a major in Software Technology (2022/09 - 2025/07), currently studying at Guangzhou Software College for undergraduate program (2025/09 - Present)',
+        'work_experience': 'Work Experience: Currently working as a Frontend Developer at Guangzhou Pin Yi Information Technology Co., Ltd. (2024/07 - Present), participated in the development of Anning Medical Community Pharmacy Service Platform, Guangzhou Geriatric Hospital Dietary System, Yunnan Province Geriatric Hospital Service Platform',
+        'skills': 'Professional Skills',
+        'frontend_dev': 'Frontend Development',
+        'other_skills': 'Other Skills',
+        'timeline': 'Timeline',
+        'guangzhou_uni': 'Guangzhou Software College',
+        'undergraduate_study': 'Undergraduate Study',
+        'pin_yi': 'Guangzhou Pin Yi Information Technology Co., Ltd.',
+        'frontend_engineer': 'Frontend Developer',
+        'work_description': 'Participated in the development of Anning Medical Community Pharmacy Service Platform, Guangzhou Geriatric Hospital Dietary System, Yunnan Province Geriatric Hospital Service Platform',
+        'gdkm': 'Guangdong Polytechnic of Science and Trade',
+        'software_tech': 'Software Technology Major',
+        'study_description': 'Learned frontend development, backend development, database and other professional knowledge',
+        'achievements': 'Achievements & Certificates',
+        'national_scholarship': 'National Scholarship',
+        'national_scholarship_desc': 'Awarded National Scholarship in recognition of outstanding students',
+        'lanqiao_cup': 'First Prize in Blue Bridge Cup Web Application Development National Finals',
+        'lanqiao_cup_desc': 'Won first prize in Web Application Development category at Blue Bridge Cup National Finals',
+        'brics_cup': 'First Prize in BRICS National Skills Competition Domestic Finals',
+        'brics_cup_desc': 'Won first prize in BRICS National Skills Competition Domestic Finals',
+        'guangdong_cup': 'First Prize in Guangdong Provincial Vocational Skills Competition',
+        'guangdong_cup_desc': 'Won first prize in Guangdong Provincial Vocational Skills Competition',
+        'project_showcase': 'Project Showcase',
+        'project1_name': 'Project Name 1',
+        'project1_desc': 'This is a brief description of Project 1, introducing the project\'s goals and implementation methods.',
+        'project2_name': 'Project Name 2',
+        'project2_desc': 'This is a brief description of Project 2, introducing the project\'s goals and implementation methods.',
+        'project3_name': 'Project Name 3',
+        'project3_desc': 'This is a brief description of Project 3, introducing the project\'s goals and implementation methods.',
+        'contact_info': 'Contact Information',
+        'name': 'Name',
+        'email': 'Email',
+        'message': 'Message',
+        'send': 'Send',
+        'gitee': 'Gitee: ',
+        'wechat': 'WeChat: ',
+        'copyright': '&copy; 2023 My Portfolio. All rights reserved.',
+        'date_2025_09': 'Sept 2025 - Present',
+        'date_2024_07': 'Jul 2024 - Present',
+        'date_2022_09': 'Sept 2022 - Jul 2025'
+    }
+};
+
+// 切换语言函数
+function changeLanguage(lang) {
+    // 保存当前语言偏好到localStorage
+    localStorage.setItem('preferredLanguage', lang);
+    
+    // 更新所有带data-i18n属性的元素
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+            // 处理包含HTML实体的文本（如版权符号）
+            if (translations[lang][key].includes('&')) {
+                element.innerHTML = translations[lang][key];
+            } else {
+                element.textContent = translations[lang][key];
+            }
+        }
+    });
+    
+    // 更新按钮样式
+    document.getElementById('btn-zh').classList.remove('active');
+    document.getElementById('btn-en').classList.remove('active');
+    document.getElementById(`btn-${lang}`).classList.add('active');
+}
+
+// 切换主题函数
+function changeTheme(theme) {
+    // 保存当前主题偏好到localStorage
+    localStorage.setItem('preferredTheme', theme);
+    
+    // 更新body类
+    document.body.classList.remove('dark-mode');
+    if (theme === 'dark') {
+        document.body.classList.add('dark-mode');
+    }
+    
+    // 更新按钮样式
+    document.getElementById('btn-light').classList.remove('active');
+    document.getElementById('btn-dark').classList.remove('active');
+    document.getElementById(`btn-${theme}`).classList.add('active');
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // 添加页面加载动画
     document.body.classList.add('loaded');
+    
+    // 初始化语言设置
+    const savedLang = localStorage.getItem('preferredLanguage') || 'zh';
+    changeLanguage(savedLang);
+    
+    // 初始化主题设置
+    const savedTheme = localStorage.getItem('preferredTheme') || 'light';
+    changeTheme(savedTheme);
+    
+    // 为语言切换按钮添加事件监听
+    document.getElementById('btn-zh').addEventListener('click', function() {
+        changeLanguage('zh');
+    });
+    
+    document.getElementById('btn-en').addEventListener('click', function() {
+        changeLanguage('en');
+    });
+    
+    // 为主题切换按钮添加事件监听
+    document.getElementById('btn-light').addEventListener('click', function() {
+        changeTheme('light');
+    });
+    
+    document.getElementById('btn-dark').addEventListener('click', function() {
+        changeTheme('dark');
+    });
     
     // 技能进度条动画
     const skillProgressBars = document.querySelectorAll('.skill-progress');
@@ -235,6 +404,13 @@ document.addEventListener('DOMContentLoaded', function() {
             section.style.transform = 'translateY(0)';
         }, 200 * index);
     });
+    
+    // 为语言切换器添加样式
+    const languageSwitcher = document.querySelector('.language-switcher');
+    if (languageSwitcher) {
+        languageSwitcher.style.display = 'flex';
+        languageSwitcher.style.alignItems = 'center';
+    }
     
     // 初始调用一次，处理首屏内容
     setTimeout(revealOnScroll, 500);

@@ -9,34 +9,42 @@
 <body>
     <header>
         <div class="container">
-            <h1>我的作品集</h1>
+            <h1 data-i18n="portfolio">我的作品集</h1>
             <nav>
                 <ul>
-                    <li><a href="#about">关于我</a></li>
-                    <li><a href="#projects">项目展示</a></li>
-                    <li><a href="#contact">联系方式</a></li>
+                    <li><a href="#about" data-i18n="about">关于我</a></li>
+                    <li><a href="#projects" data-i18n="projects">项目展示</a></li>
+                    <li><a href="#contact" data-i18n="contact">联系方式</a></li>
                 </ul>
             </nav>
+            <div class="language-switcher">
+                <button id="btn-zh" class="lang-btn active">中文</button>
+                <button id="btn-en" class="lang-btn">English</button>
+            </div>
+            <div class="theme-switcher">
+                <button id="btn-light" class="theme-btn active">浅色</button>
+                <button id="btn-dark" class="theme-btn">深色</button>
+            </div>
         </div>
     </header>
 
     <section id="about">
         <div class="container">
-            <h2 style="color: #fff;">关于我</h2>
+            <h2 style="color: #fff;" data-i18n="about_me">关于我</h2>
             <div class="about-content">
                 <img src="images/profile.svg" alt="个人头像" class="profile-img">
                 <div class="personal-intro">
-                    <p style="color: #fff;">你好！我是一名充满激情的前端开发工程师，专注于创造美观且实用的数字体验。我热爱将创意转化为现实，不断学习新的技术和设计理念。</p>
-                    <p style="color: #fff;">教育背景：毕业于广东科贸职业学院软件技术专业（2022/09 - 2025/07），现就读于广州软件学院专升本（2025/09 - 至今）</p>
-                    <p style="color: #fff;">工作经历：现任广州市品毅信息科技有限公司前端开发工程师（2024/07 - 至今），参与过安宁市医共体药学服务平台、广州市老人病院膳食系统、云南省老年病医院服务平台开发</p>
+                    <p style="color: #fff;" data-i18n="intro_1">你好！我是一名充满激情的前端开发工程师，专注于创造美观且实用的数字体验。我热爱将创意转化为现实，不断学习新的技术和设计理念。</p>
+                    <p style="color: #fff;" data-i18n="education">教育背景：毕业于广东科贸职业学院软件技术专业（2022/09 - 2025/07），现就读于广州软件学院专升本（2025/09 - 至今）</p>
+                    <p style="color: #fff;" data-i18n="work_experience">工作经历：现任广州市品毅信息科技有限公司前端开发工程师（2024/07 - 至今），参与过安宁市医共体药学服务平台、广州市老人病院膳食系统、云南省老年病医院服务平台开发</p>
                 </div>
                 
                 <!-- 技能展示区域 -->
                 <div class="skills-section">
-                    <h3>专业技能</h3>
+                    <h3 data-i18n="skills">专业技能</h3>
                     <div class="skills-container">
                         <div class="skill-category">
-                            <h4>前端开发</h4>
+                            <h4 data-i18n="frontend_dev">前端开发</h4>
                             <div class="skills-grid">
                                 <div class="skill-item">
                                     <span class="skill-name">HTML5</span>
@@ -77,7 +85,7 @@
                             </div>
                         </div>
                         <div class="skill-category">
-                            <h4>其他技能</h4>
+                            <h4 data-i18n="other_skills">其他技能</h4>
                             <div class="skills-grid">
                                 <div class="skill-item">
                                     <span class="skill-name">Git</span>
@@ -110,32 +118,32 @@
                 
                 <!-- 专业经历时间线 -->
                 <div class="timeline-section">
-                    <h3>时间线</h3>
+                    <h3 data-i18n="timeline">时间线</h3>
                     <div class="timeline">
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
                             <div class="timeline-content">
-                                <div class="timeline-date">2025/09 - 至今</div>
-                                <h4>广州软件学院</h4>
-                                <p class="timeline-description">专升本学习</p>
+                                <div class="timeline-date" data-i18n="date_2025_09">2025/09 - 至今</div>
+                                <h4 data-i18n="guangzhou_uni">广州软件学院</h4>
+                            <p class="timeline-description" data-i18n="undergraduate_study">专升本学习</p>
                             </div>
                         </div>
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
                             <div class="timeline-content">
-                                <div class="timeline-date">2024/07 - 至今</div>
-                                <h4>广州市品毅信息科技有限公司</h4>
-                                <p class="timeline-position">前端开发工程师</p>
-                                <p class="timeline-description">参与过安宁市医共体药学服务平台、广州市老人病院膳食系统、云南省老年病医院服务平台开发</p>
+                                <div class="timeline-date" data-i18n="date_2024_07">2024/07 - 至今</div>
+                                <h4 data-i18n="pin_yi">广州市品毅信息科技有限公司</h4>
+                            <p class="timeline-position" data-i18n="frontend_engineer">前端开发工程师</p>
+                            <p class="timeline-description" data-i18n="work_description">参与过安宁市医共体药学服务平台、广州市老人病院膳食系统、云南省老年病医院服务平台开发</p>
                             </div>
                         </div>
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
                             <div class="timeline-content">
-                                <div class="timeline-date">2022/09 - 2025/07</div>
-                                <h4>广东科贸职业学院</h4>
-                                <p class="timeline-position">软件技术专业</p>
-                                <p class="timeline-description">学习前端开发、后端开发、数据库等专业知识</p>
+                                <div class="timeline-date" data-i18n="date_2022_09">2022/09 - 2025/07</div>
+                                <h4 data-i18n="gdkm">广东科贸职业学院</h4>
+                            <p class="timeline-position" data-i18n="software_tech">软件技术专业</p>
+                            <p class="timeline-description" data-i18n="study_description">学习前端开发、后端开发、数据库等专业知识</p>
                             </div>
                         </div>
                     </div>
@@ -143,12 +151,12 @@
                 
                 <!-- 成就与证书展示 -->
                 <div class="achievements-section">
-                    <h3>成就与证书</h3>
+                    <h3 data-i18n="achievements">成就与证书</h3>
                     <div class="achievements-grid">
                         <div class="achievement-card certificate-preview" data-certificate="scholarship">
                             <div class="achievement-icon">🏆</div>
-                            <h4>国家奖学金</h4>
-                            <p>获得国家奖学金，表彰优秀学生</p>
+                            <h4 data-i18n="national_scholarship">国家奖学金</h4>
+                            <p data-i18n="national_scholarship_desc">获得国家奖学金，表彰优秀学生</p>
                             <div class="certificate-image">
                                 <img src="./images/guojiang.jpg" alt="国家奖学金证书" class="certificate-img">
                                 <div class="certificate-overlay">点击预览</div>
@@ -156,8 +164,8 @@
                         </div>
                         <div class="achievement-card certificate-preview" data-certificate="lanqiao">
                             <div class="achievement-icon">🥇</div>
-                            <h4>蓝桥杯Web应用开发全国总决赛一等奖</h4>
-                            <p>在蓝桥杯全国总决赛中获得Web应用开发一等奖</p>
+                            <h4 data-i18n="lanqiao_cup">蓝桥杯Web应用开发全国总决赛一等奖</h4>
+                            <p data-i18n="lanqiao_cup_desc">在蓝桥杯全国总决赛中获得Web应用开发一等奖</p>
                             <div class="certificate-image">
                                 <img src="./images/lanqiao.jpg" alt="蓝桥杯证书" class="certificate-img">
                                 <div class="certificate-overlay">点击预览</div>
@@ -165,8 +173,8 @@
                         </div>
                         <div class="achievement-card certificate-preview" data-certificate="brics">
                             <div class="achievement-icon">🏅</div>
-                            <h4>金砖国家职业技能大赛国内决赛一等奖</h4>
-                            <p>在金砖国家职业技能大赛国内决赛中获得一等奖</p>
+                            <h4 data-i18n="brics_cup">金砖国家职业技能大赛国内决赛一等奖</h4>
+                            <p data-i18n="brics_cup_desc">在金砖国家职业技能大赛国内决赛中获得一等奖</p>
                             <div class="certificate-image">
                                 <img src="./images/jinzhuan.jpg" alt="金砖国家大赛证书" class="certificate-img">
                                 <div class="certificate-overlay">点击预览</div>
@@ -174,8 +182,8 @@
                         </div>
                         <div class="achievement-card certificate-preview" data-certificate="guangdong">
                             <div class="achievement-icon">🎖️</div>
-                            <h4>广东省职业技能大赛一等奖</h4>
-                            <p>在广东省职业技能大赛中获得一等奖</p>
+                            <h4 data-i18n="guangdong_cup">广东省职业技能大赛一等奖</h4>
+                            <p data-i18n="guangdong_cup_desc">在广东省职业技能大赛中获得一等奖</p>
                             <div class="certificate-image">
                                 <img src="./images/shengzhiye.jpg" alt="广东省大赛证书" class="certificate-img">
                                 <div class="certificate-overlay">点击预览</div>
@@ -190,22 +198,22 @@
 
     <section id="projects">
         <div class="container">
-            <h2>项目展示</h2>
+            <h2 data-i18n="project_showcase">项目展示</h2>
             <div class="project-grid">
                 <div class="project-item">
                     <img src="images/project1.svg" alt="项目1">
-                    <h3>项目名称1</h3>
-                    <p>这是一个关于项目1的简短描述，介绍项目的目标和实现方式。</p>
+                    <h3 data-i18n="project1_name">项目名称1</h3>
+                    <p data-i18n="project1_desc">这是一个关于项目1的简短描述，介绍项目的目标和实现方式。</p>
                 </div>
                 <div class="project-item">
                     <img src="images/project2.svg" alt="项目2">
-                    <h3>项目名称2</h3>
-                    <p>这是一个关于项目2的简短描述，介绍项目的目标和实现方式。</p>
+                    <h3 data-i18n="project2_name">项目名称2</h3>
+                    <p data-i18n="project2_desc">这是一个关于项目2的简短描述，介绍项目的目标和实现方式。</p>
                 </div>
                 <div class="project-item">
                     <img src="images/project3.svg" alt="项目3">
-                    <h3>项目名称3</h3>
-                    <p>这是一个关于项目3的简短描述，介绍项目的目标和实现方式。</p>
+                    <h3 data-i18n="project3_name">项目名称3</h3>
+                    <p data-i18n="project3_desc">这是一个关于项目3的简短描述，介绍项目的目标和实现方式。</p>
                 </div>
             </div>
         </div>
@@ -213,32 +221,33 @@
 
     <section id="contact">
         <div class="container">
-            <h2>联系方式</h2>
+            <h2 data-i18n="contact_info">联系方式</h2>
             <form id="contact-form">
                 <div class="form-group">
-                    <label for="name">姓名</label>
+                    <label for="name" data-i18n="name">姓名</label>
                     <input type="text" id="name" name="name" required>
                 </div>
                 <div class="form-group">
-                    <label for="email">邮箱</label>
+                    <label for="email" data-i18n="email">邮箱</label>
                     <input type="email" id="email" name="email" required>
                 </div>
                 <div class="form-group">
-                    <label for="message">留言</label>
+                    <label for="message" data-i18n="message">留言</label>
                     <textarea id="message" name="message" rows="5" required></textarea>
                 </div>
-                <button type="submit">发送</button>
+                <button type="submit" data-i18n="send">发送</button>
             </form>
             <div class="contact-info">
-                <p>邮箱：1817677781@qq.com</p>
-                <p>Gitee：<a href="https://gitee.com/leiabc" target="_blank">https://gitee.com/leiabc</a></p>
+                <p><span data-i18n="email">邮箱：</span>1817677781@qq.com</p>
+                <p><span data-i18n="gitee">Gitee：</span><a href="https://gitee.com/leiabc" target="_blank">https://gitee.com/leiabc</a></p>
+                <p><span data-i18n="wechat">微信：</span>a1817677781</p>
             </div>
         </div>
     </section>
 
     <footer>
         <div class="container">
-            <p>&copy; 2023 我的个人作品集. 保留所有权利.</p>
+            <p data-i18n="copyright">&copy; 2023 我的个人作品集. 保留所有权利.</p>
         </div>
     </footer>
 
